@@ -207,10 +207,10 @@ class ClientTest < Minitest::Test
   end
 
   def test_nested_error_message
-    @transport.respond { json_response({ "error" => { "code" => "rate_limited", "message" => "No credits left" } }, 402) }
+    @transport.respond { json_response({ "error" => { "code" => "api_limit", "message" => "No credits left" } }, 402) }
     error = assert_raises(PriceBell::APIError) { @client.request("GET", "/account") }
     assert_equal "No credits left", error.error_message
-    assert_equal "rate_limited", error.error_code
+    assert_equal "api_limit", error.error_code
     assert_equal 402, error.status
   end
 

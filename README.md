@@ -65,7 +65,7 @@ end
 | `PriceBell::ConfigurationError` | Missing API key, invalid options or unsupported method. |
 | `PriceBell::SerializationError` | A required parameter is missing, unknown or can't be sent. |
 | `PriceBell::TransportError` | Network failure or timeout. |
-| `PriceBell::APIError` | Non-2xx status (`status`, `error_code`, `error_message`, `response_body`, `raw_response`). `error_code` is the API's `error.code`, such as `"rate_limited"` or `"product_limit"`, or `nil` when the body has none. |
+| `PriceBell::APIError` | Non-2xx status (`status`, `error_code`, `error_message`, `response_body`, `raw_response`). `error_code` is the API's `error.code`, such as `"api_limit"` or `"product_limit"`, or `nil` when the body has none. |
 | `PriceBell::ResponseDecodingError` | A success response could not be decoded. |
 
 All of them inherit from `PriceBell::Error`.

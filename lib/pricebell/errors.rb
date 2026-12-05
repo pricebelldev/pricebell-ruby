@@ -22,7 +22,7 @@ module PriceBell
 
   # PriceBell returned a non-success HTTP status.
   class APIError < Error
-    # error_code is the API's error.code (e.g. "rate_limited"), nil when the body has none.
+    # error_code is the API's error.code (e.g. "api_limit"), nil when the body has none.
     attr_reader :status, :error_code, :error_message, :response_body, :raw_response
 
     def initialize(raw_response:, response_body: nil, error_message: nil, error_code: nil)
